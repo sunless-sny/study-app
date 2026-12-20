@@ -162,9 +162,12 @@ a{color:#BDE3FF}a:hover{color:#FFFFFF}
     </ol>
     <button type="button" onClick="{{ sesGo }}" style="margin-top: auto; height: 48px; flex: none; border: 0; border-radius: 15px; background: {{ sesBtnBg }}; box-shadow: 0 5px 12px rgba(47,107,255,0.4); color: #141A46; font-size: 17px; font-weight: 700">{{ sesBtn }}</button>
   </div>
-  <div style="position: absolute; left: 24px; top: 704px; width: 342px; height: 56px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+  <div style="position: absolute; left: 24px; top: 704px; width: 342px; height: 56px; display: grid; grid-template-columns: {{ hmCols }}; gap: 8px">
     <button type="button" onClick="{{ openFocus }}" style="border: 1px solid #FFFFFF; box-sizing: border-box; box-shadow: 0 10px 22px rgba(10,4,34,0.55); border-radius: 18px; background: linear-gradient(180deg, #FFFFFF, #E6EFFF); color: #141A46; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0 4px; min-width: 0"><span style="display: flex; align-items: center; gap: 5px; font-size: 14px; font-weight: 700; white-space: nowrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF6A3D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"></circle><path d="M12 9.5v4l2.5 2M9.5 3h5M12 3v3"></path></svg>Focus</span> <span style="font-size: 11px; font-weight: 700; color: {{ hmFocusInk }}; white-space: nowrap; font-variant-numeric: tabular-nums">{{ hmFocusSub }}</span></button>
     <button type="button" onClick="{{ openMistakes }}" aria-label="{{ hmMistAria }}" style="border: 1px solid #FFFFFF; box-sizing: border-box; box-shadow: 0 10px 22px rgba(10,4,34,0.55); border-radius: 18px; background: linear-gradient(180deg, #FFF1E6, #FFD2B8); color: #141A46; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 0 6px"><span style="font-size: 15px; font-weight: 700">Mistakes</span> <span style="font-size: 11px; font-weight: 700; color: #B93A0B; white-space: nowrap">{{ hmMistSub }}</span></button>
+    <sc-if value="{{ hmBkOn }}" hint-placeholder-val="{{ false }}">
+      <button type="button" onClick="{{ openBackup }}" aria-label="{{ hmBkAria }}" style="border: 1px solid #FFFFFF; box-sizing: border-box; box-shadow: 0 10px 22px rgba(10,4,34,0.55); border-radius: 18px; background: linear-gradient(180deg, #FFFBE6, #FFE79A); color: #141A46; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 0 4px; min-width: 0"><span style="font-size: 15px; font-weight: 700; white-space: nowrap">Back up</span> <span style="font-size: 11px; font-weight: 700; color: #7A5200; white-space: nowrap">{{ hmBkSub }}</span></button>
+    </sc-if>
   </div>
   <sc-if value="{{ tabBarOn }}" hint-placeholder-val="{{ true }}">
     <nav aria-label="Main" style="position: absolute; left: 0; top: 772px; width: 390px; height: 72px; z-index: 40; box-sizing: border-box; padding: 6px 8px 10px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; background: #150F3D; border-top: 1px solid rgba(255,255,255,0.18)">
@@ -686,7 +689,11 @@ a{color:#BDE3FF}a:hover{color:#FFFFFF}
         <div style="flex: none; padding: 14px 16px; border-radius: 16px; background: rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 10px">
           <span style="font-size: 16px; font-weight: 700">Back up your progress</span>
           <span style="font-size: 12.5px; line-height: 1.4; color: #C9D6FF">{{ bkNote }}</span>
-          <button type="button" onClick="{{ bkCopy }}" style="height: 50px; border: 0; border-radius: 14px; background: #BDE3FF; color: #141A46; font-size: 15px; font-weight: 700; padding: 0 10px">{{ bkCopyLabel }}</button>
+          <button type="button" onClick="{{ bkSave }}" style="height: 50px; border: 0; border-radius: 14px; background: #BDE3FF; color: #141A46; font-size: 15px; font-weight: 700; padding: 0 10px">Save backup</button>
+          <button type="button" onClick="{{ bkCopy }}" style="height: 46px; border: 0; border-radius: 14px; background: rgba(255,255,255,0.16); color: #FFFFFF; font-size: 14px; font-weight: 700; padding: 0 10px">{{ bkCopyLabel }}</button>
+          <sc-if value="{{ bkSavedOn }}" hint-placeholder-val="{{ false }}">
+            <span role="status" style="font-size: 13px; line-height: 1.4; color: #C8F0D0">{{ bkSavedMsg }}</span>
+          </sc-if>
           <sc-if value="{{ bkHasCode }}" hint-placeholder-val="{{ false }}">
             <div style="display: flex; flex-direction: column; gap: 6px">
               <textarea readonly aria-label="Your backup code" value="{{ bkCode }}" onFocus="{{ bkSelect }}" onClick="{{ bkSelect }}" style="height: 84px; box-sizing: border-box; width: 100%; padding: 10px 12px; border: 0; border-radius: 12px; background: #FFFFFF; color: #141A46; font-size: 12px; line-height: 1.35; font-family: ui-monospace, Menlo, monospace; word-break: break-all; resize: none"></textarea>
@@ -694,11 +701,23 @@ a{color:#BDE3FF}a:hover{color:#FFFFFF}
             </div>
           </sc-if>
           <span style="font-size: 14px; font-weight: 700; margin-top: 4px">Restore from a backup</span>
-          <textarea aria-label="Paste a backup code" onInput="{{ bkType }}" placeholder="Paste a backup code that starts with LC27." autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="height: 84px; box-sizing: border-box; width: 100%; padding: 10px 12px; border: 0; border-radius: 12px; background: #FFFFFF; color: #141A46; font-size: 16px; line-height: 1.35; font-family: inherit; resize: none"></textarea>
-          <sc-if value="{{ bkHasMsg }}" hint-placeholder-val="{{ false }}">
-            <span style="font-size: 13px; line-height: 1.4; color: {{ bkMsgInk }}">{{ bkMsg }}</span>
+          <button type="button" onClick="{{ bkOpenFile }}" style="height: 50px; border: 0; border-radius: 14px; background: rgba(255,255,255,0.16); color: #FFFFFF; font-size: 15px; font-weight: 700; padding: 0 10px">Open a backup file</button>
+          <input type="file" id="bkFile" accept=".txt,text/plain" onChange="{{ bkFile }}" aria-hidden="true" tabindex="-1" style="position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; pointer-events: none">
+          <sc-if value="{{ bkPasteOn }}" hint-placeholder-val="{{ false }}">
+            <textarea aria-label="Paste a backup code" onInput="{{ bkType }}" placeholder="Paste a backup code that starts with LC27." autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="height: 84px; box-sizing: border-box; width: 100%; padding: 10px 12px; border: 0; border-radius: 12px; background: #FFFFFF; color: #141A46; font-size: 16px; line-height: 1.35; font-family: inherit; resize: none"></textarea>
           </sc-if>
-          <button type="button" onClick="{{ bkRestore }}" style="height: 50px; border: 0; border-radius: 14px; background: {{ bkRestoreBg }}; color: #FFFFFF; font-size: 15px; font-weight: 700; padding: 0 10px">{{ bkRestoreLabel }}</button>
+          <sc-if value="{{ bkHasMsg }}" hint-placeholder-val="{{ false }}">
+            <span role="status" style="font-size: 13px; line-height: 1.4; color: {{ bkMsgInk }}">{{ bkMsg }}</span>
+          </sc-if>
+          <sc-if value="{{ bkPasteOn }}" hint-placeholder-val="{{ false }}">
+            <button type="button" onClick="{{ bkRestore }}" style="height: 50px; border: 0; border-radius: 14px; background: {{ bkRestoreBg }}; color: #FFFFFF; font-size: 15px; font-weight: 700; padding: 0 10px">{{ bkRestoreLabel }}</button>
+          </sc-if>
+          <sc-if value="{{ bkConfirmOn }}" hint-placeholder-val="{{ false }}">
+            <button type="button" onClick="{{ bkConfirmTap }}" style="height: 50px; border: 0; border-radius: 14px; background: #B93A0B; color: #FFFFFF; font-size: 15px; font-weight: 700; padding: 0 10px">Replace my progress with this backup</button>
+          </sc-if>
+          <sc-if value="{{ bkPasteLinkOn }}" hint-placeholder-val="{{ true }}">
+            <button type="button" onClick="{{ bkPasteShow }}" style="align-self: flex-start; min-height: 44px; border: 0; background: none; color: #BDE3FF; font-size: 14px; font-weight: 700; text-decoration: underline; padding: 0 2px">Paste a code instead</button>
+          </sc-if>
         </div>
         <div style="flex: none; padding: 14px 16px; border-radius: 16px; background: rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 10px">
           <span style="font-size: 16px; font-weight: 700">Reset progress</span>
@@ -2048,25 +2067,99 @@ class Component extends DCLogic {
     for (let i = 0; i < str.length; i++) h = (h * 33 + str.charCodeAt(i)) >>> 0;
     return h.toString(36);
   }
+  // the compressor bundled with the Study app (fflate); null elsewhere, which keeps the old long code
+  bkZ() { try { return typeof fflate !== 'undefined' && fflate && fflate.deflateSync ? fflate : null; } catch (e) { return null; } }
+  // 4-character (24-bit) name for a topic or section key
+  bkH4(k) {
+    let h = 0x811c9dc5;
+    for (let i = 0; i < k.length; i++) { h ^= k.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    h = (h ^ (h >>> 24)) & 0xFFFFFF;
+    const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+    return A[h >> 18 & 63] + A[h >> 12 & 63] + A[h >> 6 & 63] + A[h & 63];
+  }
+  // short name -> key, for every topic and section in the course; null where two keys share a name
+  bkUni() {
+    const m = {};
+    (this._data || []).forEach(sub => sub.parts.forEach((pt, n) => pt.groups.forEach(([g, items]) => [g].concat(items).forEach(t => {
+      const k = sub.key + '|' + n + '|' + t, h = this.bkH4(k);
+      m[h] = h in m && m[h] !== k ? null : k;
+    }))));
+    return m;
+  }
+  // ticked topics and folded sections go in as short names; anything else is kept as it is
+  bkPack(str, uni) {
+    let o = null;
+    try { o = JSON.parse(str); } catch (e) {}
+    if (!o || typeof o !== 'object' || Array.isArray(o)) return null;
+    let h = '';
+    const x = {};
+    Object.keys(o).forEach(k => { const c = this.bkH4(k); if (o[k] === 1 && uni[c] === k) h += c; else x[k] = o[k]; });
+    return { h, x };
+  }
+  bkUnpack(pk, uni) {
+    const o = Object.assign({}, pk && typeof pk.x === 'object' && pk.x ? pk.x : {}), h = String((pk && pk.h) || '');
+    for (let i = 0; i + 4 <= h.length; i += 4) { const k = uni[h.substr(i, 4)]; if (k) o[k] = 1; }
+    return JSON.stringify(o);
+  }
+  b64(bytes) {
+    let bin = '';
+    for (let i = 0; i < bytes.length; i += 8192) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+    return btoa(bin);
+  }
+  unb64(str) {
+    const bin = atob(str), bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+  }
   bkMake() {
     const d = {};
     this.bkKeys().forEach(k => { let v = null; try { v = localStorage.getItem(k); } catch (e) {} if (v != null) d[k] = v; });
-    const json = JSON.stringify({ app: 'lc27', v: 1, t: Date.now(), d }), bytes = new TextEncoder().encode(json);
-    let bin = '';
-    for (let i = 0; i < bytes.length; i += 8192) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
-    return 'LC27.' + this.bkHash(json) + '.' + btoa(bin);
+    const Z = this.bkZ();
+    if (!Z) {
+      const json = JSON.stringify({ app: 'lc27', v: 1, t: Date.now(), d });
+      return 'LC27.' + this.bkHash(json) + '.' + this.b64(new TextEncoder().encode(json));
+    }
+    const uni = this.bkUni(), pk = {};
+    ['lc27ticks', 'lc27fold'].forEach(k => { if (d[k] == null) return; const r = this.bkPack(d[k], uni); if (r) { pk[k] = r; delete d[k]; } });
+    const json = JSON.stringify({ app: 'lc27', v: 2, t: Date.now(), d, p: pk });
+    const z = Z.deflateSync(new TextEncoder().encode(json), { level: 9 });
+    return 'LC27z.' + this.bkHash(json) + '.' + this.b64(z).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   }
-  bkRead(code) {
-    const c = String(code || '').replace(/\s+/g, ''), m = /^LC27\.([0-9a-z]+)\.([A-Za-z0-9+/=]+)$/.exec(c);
+  // one candidate code -> the backup's JSON text, or an error
+  bkOpen(c) {
     const bad = 'Part of the code is missing or changed. Copy the whole code and try again.';
-    if (!c) return { err: 'Paste your backup code in the box first.' };
-    if (!m) return { err: 'That does not look like a backup code. It starts with LC27.' };
+    const m1 = /^LC27\.([0-9a-z]+)\.([A-Za-z0-9+/=]+)$/.exec(c), m2 = /^LC27z\.([0-9a-z]+)\.([A-Za-z0-9_-]+)$/.exec(c);
+    if (!m1 && !m2) return { err: 'That does not look like a backup code. It starts with LC27.' };
     let json = '';
-    try { const bin = atob(m[2]), bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i); json = new TextDecoder().decode(bytes); } catch (e) { return { err: bad }; }
-    if (this.bkHash(json) !== m[1]) return { err: bad };
+    try {
+      if (m1) json = new TextDecoder().decode(this.unb64(m1[2]));
+      else {
+        const Z = this.bkZ();
+        if (!Z) return { err: 'This backup was made by the Study app. Open it in the Study app.' };
+        let b = m2[2].replace(/-/g, '+').replace(/_/g, '/');
+        while (b.length % 4) b += '=';
+        json = new TextDecoder().decode(Z.inflateSync(this.unb64(b)));
+      }
+    } catch (e) { return { err: bad }; }
+    if (this.bkHash(json) !== (m1 || m2)[1]) return { err: bad };
+    return { json };
+  }
+  bkRead(code, from) {
+    const raw = String(code || ''), file = from === 'file';
+    const bad = file ? 'That file is not a whole backup. Pick the file the Study app saved.' : 'Part of the code is missing or changed. Copy the whole code and try again.';
+    const whole = raw.replace(/\s+/g, ''), word = raw.split(/\s+/).find(w => /^LC27z?\./.test(w)) || '';
+    if (!whole) return { err: file ? 'That file is empty. Pick the file the Study app saved.' : 'Paste your backup code in the box first.' };
+    let r = this.bkOpen(whole);
+    if (r.err && word && word !== whole) { const r2 = this.bkOpen(word); if (!r2.err) r = r2; }
+    if (r.err) return { err: file && /look like/.test(r.err) ? 'That file has no backup in it. Pick the file the Study app saved.' : r.err };
+    const json = r.json;
     let o = null;
     try { o = JSON.parse(json); } catch (e) {}
     if (!o || o.app !== 'lc27' || !o.d || typeof o.d !== 'object') return { err: bad };
+    if (o.p && typeof o.p === 'object') {
+      const uni = this.bkUni();
+      for (const k of ['lc27ticks', 'lc27fold']) if (o.p[k]) o.d[k] = this.bkUnpack(o.p[k], uni);
+    }
     const d = {};
     for (const k of this.bkKeys()) {
       if (typeof o.d[k] !== 'string') continue;
@@ -2076,7 +2169,37 @@ class Component extends DCLogic {
     let me = null;
     try { me = JSON.parse(d.lc27me || 'null'); } catch (e) {}
     if (!me) return { err: 'This backup has no progress in it.' };
-    return { d, t: o.t, xp: me.xp || 0 };
+    let tk = {};
+    try { tk = JSON.parse(d.lc27ticks || '{}') || {}; } catch (e) {}
+    return { d, t: o.t, xp: me.xp || 0, ticks: Object.keys(tk).length };
+  }
+  bkConfirm() {
+    const b = this.state.bk || {};
+    if (!b.pending) return;
+    const okA = this.bkApply(b.pending.d);
+    if (okA) this.setMe({ bkAt: b.pending.t || Date.now() });
+    this.setState({ bk: okA ? { done: 'Done: your progress is back, ' + b.pending.xp + ' XP.' } : { err: 'This device would not save the backup. Check you are not in private browsing.' }, bkPaste: false });
+  }
+  // Save backup: the share menu where there is one, otherwise a download
+  bkSaveFile(code, name, done) {
+    let file = null;
+    try { file = new File([code], name, { type: 'text/plain' }); } catch (e) {}
+    try {
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], title: 'Study app backup' }).then(() => done('shared'), err => { if (!err || err.name !== 'AbortError') this.bkDownload(code, name, done); });
+        return;
+      }
+    } catch (e) {}
+    this.bkDownload(code, name, done);
+  }
+  bkDownload(code, name, done) {
+    try {
+      const url = URL.createObjectURL(new Blob([code], { type: 'text/plain' })), a = document.createElement('a');
+      a.href = url; a.download = name; a.style.display = 'none';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+      done('downloaded');
+    } catch (e) { done(''); }
   }
   bkApply(d) {
     const blank = { lc27ticks: '{}', lc27plan: JSON.stringify({ studied: {}, counts: {}, seeded: 1, topicsV: 2 }), lc27srs: '{}', lc27fold: '{}', lc27mock: 'null', lc27focus: JSON.stringify({ run: null, log: {}, n: 0, mins: 0 }) };
@@ -3295,6 +3418,16 @@ class Component extends DCLogic {
     return {
       hmChip: next && nd <= 21 ? subOf(next.k).name + ' test ' + (nd === 0 ? 'today' : nd === 1 ? 'tomorrow' : 'in ' + nd + ' days') : null,
       hmMistSub: mistN ? mistN + ' to fix' : 'None yet',
+      ...(() => {
+        const at = me.bkAt, age = at ? Math.max(0, Math.floor((Date.now() - at) / 864e5)) : -1;
+        const on = at ? age >= 7 : !!(me.xp > 0 || Object.keys(this.state.ticks || {}).length);
+        return {
+          hmBkOn: on, hmCols: on ? 'repeat(3, minmax(0, 1fr))' : 'repeat(2, minmax(0, 1fr))',
+          hmBkSub: at ? age + ' days ago' : 'Not done yet',
+          hmBkAria: 'Back up ' + (at ? age + ' days ago' : 'Not done yet') + ': save a backup of your progress',
+          openBackup: () => this.setState({ panel: 'settings', confirm: false, bk: null, bkPaste: false })
+        };
+      })(),
       hmMistAria: 'Mistakes ' + (mistN ? mistN + ' to fix' : 'None yet') + ': open the mistake notebook',
       openMistakes: () => this.setState({ tool: 'mistakes', toolFrom: null, menu: false, pick: -1 }),
       // tests
@@ -4893,32 +5026,51 @@ class Component extends DCLogic {
       fxDisplay: me.anim ? 'block' : 'none',
       openSettings: () => this.setState({ panel: 'settings', confirm: false }),
       openProfile: () => this.setState({ panel: 'profile' }),
-      closePanel: () => this.setState({ panel: null, confirm: false, bk: null }),
+      closePanel: () => this.setState({ panel: null, confirm: false, bk: null, bkPaste: false }),
       profileOpen: panel === 'profile',
       settingsOpen: panel === 'settings',
       ...(() => {
         const bk = this.state.bk || {}, MO = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
         const dl = t => { const d = new Date(t); return d.getDate() + ' ' + MO[d.getMonth()] + ' ' + d.getFullYear(); };
         return {
-          bkNote: 'Your progress is saved in this browser only. Copy a backup code every week or so and keep it in your Notes app. On a new phone or browser, paste it below to get everything back. ' + (me.bkAt ? 'Last backup: ' + dl(me.bkAt) + '.' : 'No backup yet.'),
-          bkCopyLabel: bk.code ? (bk.copied ? 'Copied. Now paste it into your Notes app' : 'Copy did not work: select the code below') : 'Copy backup code',
+          bkNote: 'Your progress is saved on this device only. Save a backup every week or so and keep the file somewhere safe, like Drive or Files. On another device, open the file below to get everything back. ' + (me.bkAt ? 'Last backup: ' + dl(me.bkAt) + '.' : 'No backup yet.'),
+          bkCopyLabel: bk.code ? (bk.copied ? 'Copied. Paste it on your other device' : 'Copy did not work: select the code below') : 'Copy backup code instead',
+          bkSave: () => {
+            const code = this.bkMake(), name = 'Study app backup ' + dl(Date.now()) + '.txt';
+            this.bkSaveFile(code, name, how => {
+              if (how) this.setMe({ bkAt: Date.now() });
+              this.setState({ bk: { saved: how === 'shared' ? 'Backup sent. Keep the file somewhere safe.' : how === 'downloaded' ? 'Backup saved to Downloads as ' + name + '.' : 'Saving did not work here. Use Copy backup code instead.' } });
+            });
+          },
+          bkSavedOn: !!bk.saved, bkSavedMsg: bk.saved || '',
+          bkOpenFile: () => { try { const el = document.getElementById('bkFile'); if (el) el.click(); } catch (e) {} },
+          bkFile: e => {
+            const el = e && e.target, f = el && el.files && el.files[0];
+            if (!f) return;
+            const go = t => { const r = this.bkRead(t, 'file'); this.setState({ bk: r.err ? { err: r.err } : { pending: r, src: 'file' } }); };
+            try { el.value = ''; } catch (x) {}
+            try { f.text().then(go, () => this.setState({ bk: { err: 'Could not read that file. Try again.' } })); } catch (x) { this.setState({ bk: { err: 'Could not read that file. Try again.' } }); }
+          },
+          bkPasteOn: !!this.state.bkPaste, bkPasteLinkOn: !this.state.bkPaste,
+          bkPasteShow: () => this.setState({ bkPaste: true, bk: null }),
+          bkConfirmOn: !!(bk.pending && bk.src === 'file'), bkConfirmTap: () => this.bkConfirm(),
           bkCopy: () => {
             const code = this.bkMake(), done = ok => { this.setMe({ bkAt: Date.now() }); this.setState({ bk: Object.assign({}, this.state.bk, { code, copied: ok }) }); };
             try { navigator.clipboard.writeText(code).then(() => done(true), () => done(false)); } catch (e) { done(false); }
           },
-          bkHasCode: !!bk.code, bkCode: bk.code || '', bkCodeSize: bk.code ? 'Backup code · ' + Math.max(1, Math.round(bk.code.length / 1024)) + ' KB of text' : '',
+          bkHasCode: !!(bk.code && !bk.copied), bkCode: bk.code || '', bkCodeSize: bk.code ? 'Backup code · ' + Math.max(1, Math.round(bk.code.length / 1024)) + ' KB of text' : '',
           bkSelect: e => { try { e.target.select(); } catch (x) {} },
           bkType: e => { this.bkDraft = e.target.value; const b = this.state.bk; if (b && (b.err || b.pending || b.done)) this.setState({ bk: Object.assign({}, b, { err: '', pending: null, done: '' }) }); },
           bkRestoreLabel: bk.pending ? 'Tap again to replace your progress' : 'Restore from code',
           bkRestoreBg: bk.pending ? '#B93A0B' : 'rgba(255,255,255,0.16)',
           bkRestore: () => {
             const b = this.state.bk || {};
-            if (b.pending) { const okA = this.bkApply(b.pending.d); this.setState({ bk: okA ? { done: 'Done: your progress is back, ' + b.pending.xp + ' XP.' } : { err: 'This browser would not save the backup. Check you are not in private browsing.' } }); return; }
+            if (b.pending) { this.bkConfirm(); return; }
             const r = this.bkRead(this.bkDraft);
-            this.setState({ bk: Object.assign({}, b, r.err ? { err: r.err, pending: null, done: '' } : { err: '', pending: r, done: '' }) });
+            this.setState({ bk: Object.assign({}, b, r.err ? { err: r.err, pending: null, done: '', src: '' } : { err: '', pending: r, done: '', src: 'paste' }) });
           },
           bkHasMsg: !!(bk.err || bk.pending || bk.done),
-          bkMsg: bk.err || (bk.pending ? 'Backup from ' + (bk.pending.t ? dl(bk.pending.t) : 'an unknown date') + ' with ' + bk.pending.xp + ' XP. It replaces everything on this device.' : bk.done || ''),
+          bkMsg: bk.err || (bk.pending ? 'Backup from ' + (bk.pending.t ? dl(bk.pending.t) : 'an unknown date') + ' with ' + bk.pending.xp + ' XP and ' + bk.pending.ticks + (bk.pending.ticks === 1 ? ' topic' : ' topics') + ' ticked. It replaces everything on this device.' : bk.done || ''),
           bkMsgInk: bk.err ? '#FFB4A0' : '#C9D6FF'
         };
       })(),
