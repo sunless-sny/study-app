@@ -116,13 +116,13 @@ a{color:#BDE3FF}a:hover{color:#FFFFFF}
   <button type="button" aria-label="Search all subjects" onClick="{{ openSearch }}" style="position: absolute; border: 1px solid #FFFFFF; box-sizing: border-box; box-shadow: 0 10px 22px rgba(10,4,34,0.55); color: #141A46; display: flex; align-items: center; justify-content: center; padding: 0; left: 11px; top: 126px; width: 52px; height: 46px; border-radius: 14px; background: linear-gradient(180deg, #FFFFFF, #E6EFFF)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5L21 21"></path></svg></button>
   <div style="position: absolute; left: 76px; top: 18px; width: 242px; height: 34px; box-sizing: border-box; border: 2px solid #FFFFFF; border-radius: 17px; overflow: hidden; background: rgba(12,10,44,0.8); box-shadow: 0 10px 22px rgba(10,4,34,0.55), 0 0 16px rgba(95,225,255,0.55)">
     <div style="position: absolute; left: 0; top: 0; width: {{ xpWidth }}; height: 30px; background: linear-gradient(90deg, #35D6FF, #3B6BFF)"></div>
-    <div style="position: relative; height: 30px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 700; text-shadow: 0 1px 3px #141A46; white-space: nowrap"><span>{{ xpTitle }}</span><span>{{ xpText }}</span></div>
+    <div style="position: relative; height: 30px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 700; text-shadow: 0 1px 3px #141A46; white-space: nowrap"><span>{{ xpTitle }}</span><span>{{ xpPill }}</span></div>
   </div>
   <button type="button" aria-label="{{ levelLabel }}" onClick="{{ openProfile }}" style="position: absolute; left: 322px; top: 5px; width: 62px; height: 64px; padding: 0; border: 0; background: none"><svg style="display: block; filter: drop-shadow(0 6px 8px rgba(10,4,34,0.65))" width="62" height="64" viewBox="-3 -3 62 64" aria-hidden="true"><defs><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF2B0"></stop><stop offset="1" stop-color="#FFAE1F"></stop></linearGradient></defs><polygon points="28,2 35.6,18.5 53.7,20.7 40.4,33 43.9,50.8 28,42 12.1,50.8 15.6,33 2.3,20.7 20.4,18.5" fill="url(#gold)" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"></polygon><text x="28" y="36" text-anchor="middle" font-size="{{ levelSize }}" font-weight="700" fill="#141A46">{{ level }}</text></svg></button>
-  <div style="position: absolute; left: 76px; top: 64px; display: flex; gap: 8px">
-    <div style="display: flex; align-items: center; gap: 5px; padding: 0 9px; height: 30px; border-radius: 15px; box-sizing: border-box; background: linear-gradient(180deg, #FFFFFF, #E6EFFF); color: #141A46; font-size: 12.5px; font-weight: 700; white-space: nowrap; box-shadow: 0 10px 22px rgba(10,4,34,0.55)"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FFA552" aria-hidden="true"><path d="M13 2c1 4 7 7 7 13a8 8 0 0 1-16 0c0-4 2-6 4-8 0 3 1 4 2 4 2 0 3-4 3-9z"></path></svg>{{ streakText }}</div>
+  <div style="position: absolute; left: 76px; top: 64px; width: 308px; display: flex; gap: 6px">
+    <div role="img" aria-label="{{ streakAria }}" style="flex: none; display: flex; align-items: center; gap: 5px; padding: 0 9px; height: 30px; border-radius: 15px; box-sizing: border-box; background: linear-gradient(180deg, #FFFFFF, #E6EFFF); color: #141A46; font-size: 12.5px; font-weight: 700; white-space: nowrap; box-shadow: 0 10px 22px rgba(10,4,34,0.55)"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FFA552" aria-hidden="true"><path d="M13 2c1 4 7 7 7 13a8 8 0 0 1-16 0c0-4 2-6 4-8 0 3 1 4 2 4 2 0 3-4 3-9z"></path></svg>{{ streakText }}</div>
     <sc-if value="{{ hmSaving }}" hint-placeholder-val="{{ true }}">
-      <button type="button" onClick="{{ openPlan }}" aria-label="{{ hmChipShown }}: open your plan" style="display: flex; align-items: center; gap: 5px; padding: 0 9px; height: 30px; border: 0; border-radius: 15px; box-sizing: border-box; background: linear-gradient(180deg, #FFFFFF, #E6EFFF); color: #141A46; font-size: 12.5px; font-weight: 700; white-space: nowrap; max-width: 214px; box-shadow: 0 10px 22px rgba(10,4,34,0.55); pointer-events: auto"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#2F6BFF" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v16H3zM3 10h18M8 2v5M16 2v5"></path></svg><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis">{{ hmChipShown }}</span></button>
+      <button type="button" onClick="{{ openPlan }}" aria-label="{{ hmChipShown }}: open your plan" style="display: flex; align-items: center; gap: 5px; padding: 0 9px; height: 30px; border: 0; border-radius: 15px; box-sizing: border-box; background: linear-gradient(180deg, #FFFFFF, #E6EFFF); color: #141A46; font-size: {{ hmChipSize }}; font-weight: 700; white-space: nowrap; min-width: 0; max-width: 224px; box-shadow: 0 10px 22px rgba(10,4,34,0.55); pointer-events: auto"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#2F6BFF" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v16H3zM3 10h18M8 2v5M16 2v5"></path></svg><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis">{{ hmChipShown }}</span></button>
     </sc-if>
     <sc-if value="{{ hmNoSave }}" hint-placeholder-val="{{ false }}">
       <button type="button" onClick="{{ openSettings }}" aria-label="Your progress is not being saved in this browser. Open Settings to copy a backup code." style="display: flex; align-items: center; gap: 5px; padding: 0 11px; height: 30px; border: 2px solid #FFFFFF; border-radius: 15px; box-sizing: border-box; background: #E5484D; color: #FFFFFF; font-size: 12.5px; font-weight: 700; white-space: nowrap; box-shadow: 0 10px 22px rgba(10,4,34,0.55)">Not saving! Tap to back up</button>
@@ -241,8 +241,8 @@ a{color:#BDE3FF}a:hover{color:#FFFFFF}
             <div style="font-size: 12.5px; color: #C9D6FF">{{ winNext }}</div>
             <sc-for list="{{ winBadges }}" as="wb" hint-placeholder-count="0">
               <div style="width: 100%; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 14px; background: rgba(255,255,255,0.12); text-align: left">
-                <span aria-hidden="true" style="flex: none; width: 38px; height: 38px; border-radius: 19px; background: linear-gradient(180deg, #FFF2B0, #FFAE1F); color: #141A46; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700">{{ wb.glyph }}</span>
-                <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 700">New badge: {{ wb.name }}</span><span style="font-size: 12px; color: #C9D6FF">{{ wb.how }}</span></span>
+                <span aria-hidden="true" style="flex: none; width: 38px; height: 38px; border-radius: 19px; background: {{ wb.bg }}; color: #141A46; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700">{{ wb.glyph }}</span>
+                <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 700">{{ wb.name }}</span><span style="font-size: 12px; color: #C9D6FF">{{ wb.how }}</span></span>
               </div>
             </sc-for>
           </div>
@@ -1790,7 +1790,7 @@ class Component extends DCLogic {
     const doneT = this.doneTopics(), withT = data.filter(s => doneT.some(id => id.indexOf(s.key + '|') === 0));
     const pool = withT.length ? withT : data;
     let pick = pool.slice().sort((a, b) => cov[a.key] - cov[b.key] || seen(a) - seen(b) || a.k - b.k)[0];
-    let why = 'Least covered';
+    let why = cov[pick.key] >= 100 ? 'Not done in a while' : 'Least covered';
     if (pick.key === plan.key && pool.length > 1) {
       pick = pool.filter(s => s.key !== plan.key).sort((a, b) => seen(a) - seen(b) || cov[a.key] - cov[b.key] || a.k - b.k)[0];
       why = 'Not done in a while';
@@ -1962,6 +1962,43 @@ class Component extends DCLogic {
       ['memory', 'Memory Bank', '30d', 'Know a question well enough to rest it 30 days'], ['weekend', 'Weekend Warrior', 'Sat', 'Finish a session at the weekend'], ['lvl10', 'Double Digits', 'L10', 'Reach level 10'],
       ['mock', 'Mock Ready', 'Mock', 'Finish a mock exam'], ['h1', 'H1 Material', 'H1', 'Score 90% on a half or full mock'], ['focus', 'Deep Focus', '60m', 'Finish a 60-minute focus session'], ['session', 'Full Session', 'All', 'Finish every step of a one-tap session'], ['oral', 'Mock Oral', 'Oral', 'Finish a Spanish mock oral'], ['steps10', 'Step Master', '10', 'Finish 10 step-by-step Maths questions'], ['srpfull', 'SRP Pro', 'SRP', 'Give yourself full marks on an SRP answer'], ['vocab100', 'Word Hoard', '100', 'Get 100 Spanish vocab cards solid'], ['cards10', 'Card Maker', '+10', 'Make 10 cards of your own']];
   }
+  // Ranks are earned by answers, not ticks. A question you got right counts half, or one once you get it right again on a later
+  // day; one you got wrong costs half until you fix it, so pure guessing goes nowhere. Each section counts up to 12 questions
+  // (Spanish vocab: 20 cards), so a rank needs the whole course. Returns the % for each subject: Silver from 40, Gold from 75.
+  rankAll() {
+    if (this._pcOn && this._pc.rk) return this._pc.rk;
+    const bank = this.bank(), srs = this.state.srs, mist = (this.state.me && this.state.me.mist) || {}, full = Object.keys(mist).length >= 250, sec = {}, out = {};
+    if (!this._rq || this._rq.bank !== bank) {
+      const list = [];
+      Object.keys(bank).forEach(id => {
+        const nf = this.noteFor(id), sid = nf ? nf[0] : id.indexOf('|Vocab: ') > 0 ? id.slice(0, id.indexOf('|')) + '|vocab' : null;
+        if (sid) bank[id].forEach((q, i) => { if (q[0] !== 'x') list.push([sid, this.qids(id)[i], !!q.own]); });
+      });
+      this._rq = { bank, list };
+    }
+    this._rq.list.forEach(([sid, k, own]) => {
+      const x = sec[sid] || (sec[sid] = { all: 0, pts: 0 }), r = srs[k];
+      if (!own) x.all++;
+      // the mistake list holds 250; once it is full, a question on its first step may be an old mistake
+      if (r) x.pts += mist[k] || (full && r.b < 2) ? -0.5 : r.b >= 2 ? 1 : 0.5;
+    });
+    this.courseKeys().forEach(key => {
+      let got = 0, need = 0;
+      this.needSecs(key).concat(key + '|vocab').forEach(sid => {
+        const x = sec[sid], n = x ? Math.min(sid === key + '|vocab' ? 20 : 12, x.all) : 0;
+        need += n; if (x) got += Math.max(0, Math.min(n, x.pts));
+      });
+      out[key] = need ? Math.floor(100 * got / need + 1e-9) : 0;
+    });
+    if (this._pcOn) this._pc.rk = out;
+    return out;
+  }
+  rankNo(pct) { return pct >= 75 ? 2 : pct >= 40 ? 1 : 0; }
+  // [name, what is left to the next one, how full its bar is]
+  rankInfo(pct) {
+    const n = this.rankNo(pct);
+    return n === 2 ? ['Gold', 'Top rank', 100] : n === 1 ? ['Silver', (75 - pct) + '% to Gold', Math.round((pct - 40) / 35 * 100)] : ['Bronze', (40 - pct) + '% to Silver', Math.round(pct / 40 * 100)];
+  }
   // Rest days are fine: the streak only breaks after 3 days in a row with nothing done.
   streakOf(days) {
     const d = days.slice().sort((a, b) => a - b), today = this.dayNum();
@@ -1990,6 +2027,9 @@ class Component extends DCLogic {
     };
     run.newBadges = this.badges().filter(b => has[b[0]] && !me.badges[b[0]]).map(b => b[0]);
     run.newBadges.forEach(id => { me.badges[id] = today; });
+    // the first time a subject reaches Silver or Gold, the end screen says so
+    const rk = this.isObj(me.rk) ? me.rk : (me.rk = {}), now = this.rankAll();
+    run.newRanks = this.courseKeys().filter(k => this.rankNo(now[k]) > (rk[k] || 0)).map(k => [k, rk[k] = this.rankNo(now[k])]);
     // v2: one-tap session steps, and a bonus when all three are done
     const ses = this.sesState();
     if (run.mode === 'review') ses.rev = true;
@@ -2002,7 +2042,7 @@ class Component extends DCLogic {
     run.xp1 = me.xp;
     this.saveMe(me);
     if (mode === 'daily') this.savePlan(plan);
-    this.fx(lvl > this.levelOf(run.xp0).n ? 'level' : 'finish');
+    this.fx(lvl > this.levelOf(run.xp0).n || run.newRanks.length ? 'level' : 'finish');
   }
   // Short tones made in the browser, and a buzz where the phone allows it
   fx(type) {
@@ -2201,7 +2241,7 @@ class Component extends DCLogic {
     const bank = this.bank(), srs = this.state.srs, today = this.dayNum();
     // Only what fits in today's session (12 quick, 2 exam), so the number never piles up.
     const n = { q: 0, x: 0 };
-    this.doneTopics().forEach(id => bank[id].forEach(q => { const s = srs[this.qid(id, q)]; if (s && s.d <= today) n[q[0] === 'x' ? 'x' : 'q']++; }));
+    this.doneTopics().forEach(id => bank[id].forEach((q, i) => { const s = srs[this.qids(id)[i]]; if (s && s.d <= today) n[q[0] === 'x' ? 'x' : 'q']++; }));
     this.revExtra().forEach(x => { const s = srs[this.qid(x.id, x.q)]; if (s && s.d <= today) n.q++; });
     const [nq, nx] = this.lenOf(this.state.me);
     const due = Math.min(n.q, Math.round(nq * 2 / 3)) + Math.min(n.x, nx);
@@ -2388,6 +2428,7 @@ class Component extends DCLogic {
     if (me.tests != null) me.tests = Array.isArray(me.tests) ? me.tests.filter(t => o(t) && keys.indexOf(t.k) >= 0 && typeof t.n === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(t.d || '') && isFinite(t.id)).map(t => Object.assign(t, { n: t.n.slice(0, 40), m: typeof t.m === 'string' ? t.m.slice(0, 12) : '' })) : [];
     if (me.mist != null) { if (!o(me.mist)) delete me.mist; else Object.keys(me.mist).forEach(k => { const r = me.mist[k]; if (!o(r) || typeof r.id !== 'string' || typeof r.t !== 'string' || !(this.fin(r.n, 0) > 0)) delete me.mist[k]; }); }
     if (me.nbSeen != null && !o(me.nbSeen)) delete me.nbSeen;
+    if (me.rk != null) { if (!o(me.rk)) delete me.rk; else Object.keys(me.rk).forEach(k => { if (keys.indexOf(k) < 0 || [0, 1, 2].indexOf(me.rk[k]) < 0) delete me.rk[k]; }); }
     if (me.mfix != null) me.mfix = Math.max(0, Math.round(this.fin(me.mfix, 0)));
     return me;
   }
@@ -3485,9 +3526,9 @@ class Component extends DCLogic {
       const e = wl[d];
       if (!e || !e.s) return;
       Object.keys(e.s).forEach(id => {
-        const x = e.s[id], nf = id.indexOf(key + '|') === 0 && x ? this.noteFor(id) : null;
-        if (!nf) return;
-        const a = n[nf[0]] || (n[nf[0]] = [0, 0]);
+        const x = e.s[id], sid = id.indexOf(key + '|') === 0 && x ? this.secOf(id) : null;
+        if (!sid) return;
+        const a = n[sid] || (n[sid] = [0, 0]);
         a[0] += x[0] || 0; a[1] += x[1] || 0;
         last[id] = Math.max(last[id] || 0, +d || 0);
       });
@@ -3728,7 +3769,7 @@ class Component extends DCLogic {
     const w = data.map(s => {
       const r = rows.find(x => x.s.key === s.key);
       let v = base[s.key] || 1, why = [];
-      if (r.gi != null) { v += r.gi * 0.15; if (r.gi >= 2) why.push('predicted ' + G[r.gi]); } else { v += (100 - s.pct) / 100 * 0.6; if (s.pct < 50) why.push(s.pct + '% covered'); }
+      if (r.gi != null) { v += r.gi * 0.15; if (r.gi >= 2) why.push('predicted ' + G[r.gi]); } else { v += 0.3 + (100 - s.pct) / 100 * 0.3; if (s.pct < 50) why.push(s.pct + '% covered'); }
       const left = soon[s.key];
       const inD = n => n === 0 ? 'now' : 'in ' + n + (n === 1 ? ' day' : ' days');
       if (s.key === 'spanish' && left != null && left <= 35) { v += 0.8; why.push('oral ' + inD(left)); }
@@ -3821,22 +3862,58 @@ class Component extends DCLogic {
     this.results(key).forEach(r => (r.t || []).forEach(sid => { (by[sid] = by[sid] || []).push(this.resMid(r.g)); }));
     return Object.keys(by).map(sid => ({ sid, pct: by[sid].reduce((a, b) => a + b, 0) / by[sid].length, n: by[sid].length })).sort((a, b) => a.pct - b.pct || b.n - a.n);
   }
-  // a rough % from quiz answers in the last 12 weeks, scaled by how much of the course is covered.
+  // A rough % from the quick questions of the last 12 weeks, recent answers counting more (half as much after 4 weeks).
+  // They have three choices each, so a wrong answer costs half a right one: pure guessing scores 0 (the usual correction for
+  // guessing). Knowing all of them is worth the top of an H3 and no more: writing exam answers is harder, so an H2 or H1 needs
+  // a school result or a mock. Scaled by how many sections you have answered questions in, not by ticks.
   // One pass over the log for all six subjects, kept for the rest of the current render.
   quizEst(key) {
     let all = this._pcOn && this._pc.q;
     if (!all) {
       all = {};
-      const wl = (this.state.me && this.state.me.wl) || {};
-      Object.keys(wl).forEach(d => { const e = wl[d]; if (!e || !e.s) return; Object.keys(e.s).forEach(id => { if (id.indexOf('|Vocab: ') > 0) return; const k = id.slice(0, id.indexOf('|')), t = e.s[id], x = all[k] || (all[k] = { a: 0, r: 0 }); x.a += t[0] || 0; x.r += (t[0] || 0) - (t[1] || 0); }); });
+      const wl = (this.state.me && this.state.me.wl) || {}, today = this.dayNum();
+      Object.keys(wl).forEach(d => {
+        const e = wl[d], f = Math.pow(0.5, Math.max(0, today - d) / 28);
+        if (!e || !e.s) return;
+        Object.keys(e.s).forEach(id => {
+          if (id.indexOf('|Vocab: ') > 0) return;
+          const k = id.slice(0, id.indexOf('|')), t = e.s[id], x = all[k] || (all[k] = { a: 0, fa: 0, fw: 0, sec: {} }), sid = this.secOf(id), n = t[0] || 0;
+          x.a += n; x.fa += f * n; x.fw += f * (t[1] || 0);
+          if (sid) x.sec[sid] = (x.sec[sid] || 0) + n;
+        });
+      });
       if (this._pcOn) this._pc.q = all;
     }
     const x = all[key];
     if (!x || x.a < 40) return null;
-    const sub = (this._data || []).find(y => y.key === key), cov = sub ? sub.pct / 100 : 0.5;
-    return { pct: Math.max(0, Math.min(100, x.r / x.a * 100 * (0.55 + 0.45 * cov))), a: x.a };
+    const secs = this.needSecs(key), tested = secs.length ? secs.filter(sid => (x.sec[sid] || 0) >= 3).length / secs.length : 0.5;
+    return { pct: Math.max(0, Math.min(79.9, 80 * (x.fa - 1.5 * x.fw) / x.fa * (0.55 + 0.45 * tested))), a: x.a };
   }
-  // Your results count most, then mocks; quizzes add a little, or give a rough guess on their own
+  // The section a topic belongs to, remembered: the log asks for thousands of these on every screen
+  secOf(id) {
+    const m = this._so || (this._so = {});
+    if (m[id] === undefined) m[id] = (this.noteFor(id) || [null])[0];
+    return m[id];
+  }
+  // The saved-answer keys of a topic's questions, worked out once (making a card of your own makes a new bank)
+  qids(id) {
+    const bank = this.bank();
+    if (!this._qk || this._qk.bank !== bank) this._qk = { bank, m: {} };
+    return this._qk.m[id] || (this._qk.m[id] = bank[id].map(q => this.qid(id, q)));
+  }
+  // The sections of a subject you need: every one with notes, except a fifth poet (see isChoice)
+  needSecs(key) {
+    const memo = this._pcOn ? 'z' + key : null;
+    if (memo && this._pc[memo]) return this._pc[memo];
+    const sub = (this._data || []).find(x => x.key === key), packs = this.packs(), t = this.state.ticks, out = [];
+    (sub ? sub.parts : []).forEach((x, n) => x.groups.forEach(([g, items]) => {
+      const sid = key + '|' + n + '|' + g;
+      if (packs[sid] && !(this.isChoice(sub, n, g, items) && !items.some(i => t[key + '|' + n + '|' + i]))) out.push(sid);
+    }));
+    if (memo) this._pc[memo] = out;
+    return out;
+  }
+  // Your results count most, then mocks; quizzes only nudge that, or give a rough guess on their own that stops at H3
   predictAll(key) {
     if (this._pcOn && this._pc['p' + key] !== undefined) return this._pc['p' + key];
     const out = this.predictAll0(key);
@@ -3849,12 +3926,13 @@ class Component extends DCLogic {
     res.forEach(r => { const wt = r.t && r.t.length ? 1 : 1.5, v = this.resMid(r.g); w += wt; sum += wt * v; vals.push(v); });
     if (res.length) from.push(res.length + (res.length === 1 ? ' result' : ' results'));
     if (mk) { w += 2; sum += 2 * mk.pct; vals.push(mk.pct); from.push('mocks (' + mk.from.join(', ') + ')'); }
-    if (q) { const wt = w ? 0.5 : 1; w += wt; sum += wt * q.pct; from.push(vals.length ? 'quizzes' : 'quizzes only, rough'); }
+    if (q && w) { const b = sum / w; sum += w * Math.max(-3, Math.min(3, (q.pct - Math.min(b, 79.9)) * 0.15)); from.push('quizzes'); } // a nudge of 3% at most
+    else if (q) { w = 1; sum = q.pct; from.push('quizzes only, rough'); }
     if (!w) return null;
     const pct = sum / w, n = vals.length;
     let half = n === 0 ? 12 : n === 1 ? 9 : n === 2 ? 7 : 5;
     if (n >= 2) { const m = vals.reduce((x, y) => x + y, 0) / n, sd = Math.sqrt(vals.reduce((x, y) => x + (y - m) * (y - m), 0) / (n - 1)); half = Math.min(12, Math.max(half, Math.round(sd / 2))); }
-    return { pct, lo: Math.max(0, pct - half), hi: Math.min(100, pct + half), from, n };
+    return { pct, lo: Math.max(0, pct - half), hi: Math.min(n ? 100 : 79.9, pct + half), from, n };
   }
   sesState() {
     const plan = this.state.plan, day = this.today();
@@ -3978,13 +4056,14 @@ class Component extends DCLogic {
     });
     const nRes = this.results().length;
     out.gpTotal = known === keys.length ? (lo === hi ? lo + ' points' : lo + ' to ' + hi + ' points') : known + ' of 6 subjects predicted';
-    out.gpNote = known === keys.length ? (nRes ? 'From your ' + nRes + (nRes === 1 ? ' result' : ' results') + ', mocks and quizzes. More results make the range narrower.' : 'From mocks and quizzes so far. Add your 5th and 6th year results to sharpen it.') : 'Add your results, or do quizzes and mocks, to predict the rest.';
+    const qOnly = keys.some(k => { const x = grades[k] == null ? this.predictAll(k) : null; return !!x && !x.n; });
+    out.gpNote = known === keys.length && qOnly ? 'Quizzes alone stop at H3. Add a school result or do a mock to show an H2 or H1.' : known === keys.length ? (nRes ? 'From your ' + nRes + (nRes === 1 ? ' result' : ' results') + ', mocks and quizzes. More results make the range narrower.' : 'From mocks and quizzes so far. Add your 5th and 6th year results to sharpen it.') : (known ? 'Add your results, or do quizzes and mocks, to predict the rest.' : 'Add your school results, or do quizzes and mocks, to see your predicted grades.') + (qOnly ? ' Quizzes alone stop at H3.' : '');
     out.gpAdd = go('results', { rsK: st.rsK || key });
     out.gpOpen = go('points');
     const P = { res: 'M9 3h6v4H9zM7 5H5v16h14V5h-2M8 12h8M8 16h5', mock: 'M7 3h10v18H7zM10 8h4M10 12h4M10 16h2', pap: 'M6 3h9l3 3v15H6zM9 10h6M9 14h6M9 18h4', plan: 'M5 21V4M5 4h11l-2 4 2 4H5', night: 'M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z', sheet: 'M5 4h14v16H5zM8 8h8M8 12h8M8 16h5' };
     out.exRows = [
       { name: 'My results', sub: nRes ? nRes + (nRes === 1 ? ' result' : ' results') + ' added · add more' : 'Add your 5th and 6th year grades', go: go('results', { rsK: st.rsK || key }), colour: '#BDE3FF', path: P.res },
-      { name: 'Mock exams', sub: v.hmMockSub || 'Papers', go: go('mock'), colour: '#E9D8FF', path: P.mock },
+      { name: 'Mock exams', sub: v.hmMockSub && v.hmMockSub !== 'Papers' ? v.hmMockSub : 'One question, half or full paper', go: go('mock'), colour: '#E9D8FF', path: P.mock },
       { name: 'Past papers', sub: 'Track 2016 to 2026', go: go('papers', { ppK: key }), colour: '#FFE7A8', path: P.pap },
       { name: 'Plan and school tests', sub: 'Road to ' + (me.target || 550) + ' · ' + (v.hmPlanSub || ''), go: go('plan'), colour: '#BFF3D3', path: P.plan },
       { name: 'Night-before review', sub: 'A calm 15 minutes before a test', go: go('night', { ngK: key, ngEv: null }), colour: '#FFD2B8', path: P.night },
@@ -4675,7 +4754,7 @@ class Component extends DCLogic {
     // [key, name, colour, parts]; each part is [name, share of the subject's marks at Higher Level, topics]
     const course = [["english", "English", "#FF4D8D", [["Paper 1", 50, [["The five language genres", ["Language of information", "Language of argument", "Language of persuasion", "Language of narration", "Aesthetic use of language"]], ["Comprehending: Question A (50 marks)", ["Question A comprehension questions", "Style questions: naming and explaining techniques", "Reading visual texts (images)", "Personal response questions"]], ["Comprehending: Question B (50 marks)", ["Speech or talk", "Article or opinion piece", "Formal letter or email", "Informal letter", "Report", "Diary entry", "Blog post", "Review", "Proposal or pitch", "Introduction or foreword", "Radio or podcast script"]], ["Composing (100 marks)", ["Personal essay", "Short story", "Discursive essay", "Persuasive or argumentative essay", "Speech (composing)", "Feature article", "Descriptive essay"]], ["Exam technique", ["PCLM marking: purpose, coherence, language, mechanics", "Paper 1 timing and question choice"]]]], ["Paper 2", 50, [["Single text: Othello (60 marks)", ["Act 1", "Act 2", "Act 3 (the temptation scene)", "Act 4", "Act 5", "Othello", "Iago", "Desdemona", "Cassio", "Emilia", "Roderigo, Brabantio and Bianca", "Theme: jealousy", "Theme: appearance and reality", "Theme: race and otherness", "Theme: love and marriage", "Theme: reputation and honour", "Theme: evil and manipulation", "Imagery and symbols (handkerchief, animals, light and dark)", "Soliloquies and dramatic irony", "Tragedy and the tragic hero", "Key quotes", "Critics' views"]], ["Comparative study (70 marks)", ["Where the Crawdads Sing (Delia Owens)", "Small Things Like These (Claire Keegan)", "The Shawshank Redemption (Frank Darabont)", "Mode: Theme or Issue", "Mode: Cultural Context", "Mode: General Vision and Viewpoint", "Key moments for each text", "Comparative essay structure and linking phrases"]], ["Unseen poetry (20 marks)", ["Unseen poem"]], ["Prescribed poet: W.B. Yeats", ["The Lake Isle of Innisfree", "September 1913", "The Wild Swans at Coole", "An Irish Airman Foresees his Death", "Easter 1916", "The Second Coming", "Sailing to Byzantium", "The Stare's Nest by My Window", "In Memory of Eva Gore-Booth and Con Markiewicz", "Swift's Epitaph", "An Acre of Grass", "Under Ben Bulben (V and VI)", "Politics"]], ["Prescribed poet: Derek Mahon", ["Grandfather", "Day Trip to Donegal", "Ecclesiastes", "After the Titanic", "As It Should Be", "A Disused Shed in Co. Wexford", "Rathlin", "The Chinese Restaurant in Portrush", "Kinsale", "Antarctica"]], ["Prescribed poet: Emily Dickinson", ["\u201cHope\u201d is the thing with feathers", "There's a certain Slant of light", "I felt a Funeral, in my Brain", "A Bird came down the Walk", "I Heard a fly buzz \u2013 when I died", "The Soul has Bandaged moments", "I could bring You Jewels \u2013 had I a mind to", "A narrow Fellow in the Grass", "I taste a liquor never brewed", "After great pain, a formal feeling comes"]], ["Prescribed poet: Elizabeth Bishop", ["The Fish", "The Bight", "At the Fishhouses", "The Prodigal", "Questions of Travel", "The Armadillo", "Sestina", "First Death in Nova Scotia", "Filling Station", "In the Waiting Room"]], ["Prescribed poet: Patrick Kavanagh", ["Inniskeen Road: July Evening", "Shancoduff", "The Great Hunger (Section I)", "Advent", "A Christmas Childhood", "Epic", "Canal Bank Walk", "Lines Written on a Seat on the Grand Canal", "The Hospital", "On Raglan Road"]]]]]], ["maths", "Maths", "#9D7BFF", [["Paper 1", 50, [["Algebra", ["Expressions, factorising and rearranging formulae", "Algebraic fractions", "Solving equations: quadratic, simultaneous, linear-quadratic", "Simultaneous equations with three unknowns", "Polynomials, factor theorem and cubics", "Forming a quadratic from its roots", "Inequalities: quadratic, absolute value, rational", "Binomial theorem", "Indices and surds"]], ["Number", ["Logarithms and exponential equations", "Complex numbers: Argand diagram, modulus, conjugate", "Complex numbers: conjugate root theorem and equations", "Complex numbers: polar form and De Moivre's theorem", "Arithmetic sequences and series", "Geometric sequences and series", "Sums to infinity and recurring decimals", "Proof by induction", "Irrational numbers and proof that root 2 is irrational", "Financial maths: loans, mortgages, savings, present value", "Percentage error, rates and costing"]], ["Functions", ["Functions: domain, range, composite functions", "Graphs: quadratic, cubic, exponential, log", "Injective, surjective, bijective and inverse functions", "Transformations of graphs and completing the square", "Limits and continuity"]], ["Calculus", ["Differentiation from first principles", "Differentiation rules (product, quotient, chain)", "Differentiating trig, exponential, log and inverse trig functions", "Max, min, points of inflection and curve sketching", "Rates of change and related rates", "Tangents and normals", "Integration: indefinite and definite", "Area under and between curves", "Average value of a function"]]]], ["Paper 2", 50, [["Probability", ["Counting: arrangements and selections (nPr, nCr)", "Probability rules: AND, OR, conditional, Venn diagrams", "Expected value and fair games", "Bernoulli trials and the binomial distribution"]], ["Statistics", ["Collecting data: samples, surveys, experiments, bias", "Representing data: graphs, histograms, stem-and-leaf", "Centre and spread: mean, median, SD, percentiles, IQR", "Scatterplots, correlation and line of best fit", "Normal distribution and the empirical rule", "Confidence intervals and margin of error", "Hypothesis tests, z-tests and p-values"]], ["Geometry", ["Synthetic geometry: theorems and proofs", "Constructions", "Enlargements and scale factor", "Co-ordinate geometry of the line", "Co-ordinate geometry of the circle"]], ["Trigonometry", ["Right-angled triangles, sine rule, cosine rule, area", "Radians, arc length and sector area", "Trig formulae and identities", "Trig equations", "Trig graphs: period and range", "3D trigonometry problems"]], ["Measurement", ["Length, area and volume of solids", "Trapezoidal rule"]]]]]], ["spanish", "Spanish", "#FF6A3D", [["Oral", 25, [["Role-plays (30 marks)", ["Role-play 1: Alojamiento", "Role-play 2: El port\u00e1til roto", "Role-play 3: El c\u00e1mper", "Role-play 4: El medioambiente", "Role-play 5: Aver\u00eda de coche", "Role-play final questions"]], ["General conversation (70 marks)", ["About me", "Family", "Friends", "Home, chores and pets", "My area", "School and subjects", "The Leaving Cert and stress", "Transition Year", "Daily routine", "Hobbies, sport and free time", "Holidays and travel", "Part-time job and money", "Future plans", "\u00bfQu\u00e9 har\u00edas si...? (hypotheticals)", "Technology and social media", "The environment", "Health and lifestyle", "Spain and Spanish culture"]], ["Oral technique", ["Pronunciation and the Spanish alphabet", "Fillers and asking the examiner to repeat"]]]], ["Written", 55, [["Section A: Reading comprehension", ["Journalistic text: comprehension questions", "Synonyms and finding words in the text", "Translating phrases into English", "Paraphrasing in Spanish", "Prescribed novel option", "Short reading comprehensions"]], ["Section B: Loose insert and opinion", ["Loose insert comprehension", "Opinion piece (80\u2013150 words)"]], ["Section C: Written production", ["Dialogue (six turnos)", "Formal letter", "Note", "Diary entry"]], ["Grammar", ["Present tense (regular, irregular, stem-changing)", "Preterite", "Imperfect", "Preterite or imperfect", "Perfect and pluperfect", "Future and near future", "Conditional", "Present subjunctive", "Imperfect subjunctive and si clauses", "Imperative (commands)", "Choosing the right tense", "Ser or estar", "Por or para", "Gustar-type verbs", "Pronouns: direct, indirect, reflexive", "Comparatives and superlatives", "Adjective agreement", "Connectors and opinion phrases"]], ["Opinion piece themes", ["Social media and technology", "Artificial intelligence", "Environment and climate change", "Young people, stress and mental health", "Immigration and racism", "Spanish music, festivals and culture", "Tourism and travel", "Work and unemployment", "Health, diet and sport", "Education and the Leaving Cert", "Equality and gender"]]]]]], ["construction", "Construction", "#FFB000", [["Theory", 50, [["Planning, design and site", ["Planning permission and exempted development", "Building regulations", "Site selection and surveying", "Site layout and orientation", "Site preliminaries and setting out", "Health and safety on site", "Site personnel and documents", "Universal design and accessibility", "Rural and urban design guides", "Built heritage and conservation", "Vernacular architecture", "Structural forces and loads"]], ["Substructure", ["Foundations (strip, raft, pad, pile)", "Ground conditions and site investigation", "Solid ground floors", "Suspended timber ground floors", "Damp prevention (DPC and DPM)", "Radon"]], ["Superstructure", ["Concrete cavity walls", "Timber frame walls", "Solid and externally insulated walls", "External wall finishes", "Lintels and openings", "Upper floors", "Cut roofs", "Trussed roofs", "Flat roofs", "Roof coverings, ventilation and guttering", "Living spaces in roofs", "Windows and glazing", "External doors and thresholds", "Chimneys, fireplaces and stoves"]], ["Internal construction", ["Internal walls and stud partitions", "Stairs: types, calculations and safety", "Internal doors and ironmongery", "Plastering and wall finishes", "Floor finishes and ceilings"]], ["Services", ["Mains water supply and cold water", "Hot water and central heating", "Heat sources (boilers, heat pumps, solar thermal)", "Heat emitters and controls", "Electricity supply and circuits", "Electrical safety", "Above-ground drainage (single stack, traps)", "Below-ground drainage", "On-site wastewater treatment", "Surface water and rainwater harvesting"]], ["Building science", ["Heat loss and insulation", "U-value calculations", "Thermal bridging and airtightness", "Condensation and vapour control", "Ventilation (natural and mechanical)", "Natural and artificial light", "Sound insulation and acoustics", "Fire safety and means of escape"]], ["Sustainability", ["Passive house and low-energy design", "BER and nearly zero energy buildings", "Renewable technologies (PV, wind, geothermal)", "Retrofitting existing houses", "Sustainable materials and water use"]], ["Materials", ["Timber: types, defects, seasoning, preservation", "Concrete, stone and brick", "Metals and plastics", "Insulation materials"]], ["Drawing", ["Question 1: scaled section drawings", "Freehand sketching of details"]]]]]], ["engineering", "Engineering", "#22D3F5", [["Theory", 50, [["Special topic 2027", ["UUVs: unmanned underwater vehicles", "Pressure, buoyancy and hull design", "Propulsion, power and control", "Navigation, communication and sensors", "Launch, recovery and the tether", "Applications, advantages and limits"]], ["Health and safety", ["Workshop safety, PPE and hazards", "Safety signs and legislation"]], ["Materials science", ["Atomic structure and bonding", "Crystal structures (BCC, FCC, CPH)", "Grains and metal defects", "Properties of materials", "Extracting metals from ores"]], ["Ferrous metals (Q3)", ["Iron and steel making", "Plain carbon steels and cast irons", "Alloy steels", "Iron-carbon equilibrium diagram", "Heat treatment", "Case hardening and surface treatments", "Furnaces and pyrometers"]], ["Non-ferrous metals (Q4)", ["Copper, aluminium, zinc, lead and tin", "Alloys: brass, bronze, solder, duralumin", "Thermal equilibrium diagrams and cooling curves", "Corrosion and its prevention"]], ["Materials testing (Q2)", ["Tensile test and stress-strain graph", "Stress, strain and Young's modulus calculations", "Hardness tests (Brinell, Vickers, Rockwell)", "Impact tests (Izod, Charpy)", "Non-destructive testing"]], ["Joining (Q5)", ["Oxy-acetylene welding and cutting", "Arc welding: MMA, MIG, TIG", "Resistance welding (spot, seam)", "Soldering and brazing", "Adhesives, rivets and fasteners", "Weld defects and inspection", "Robotics (Q5 option)"]], ["Polymers (Q6)", ["Thermoplastics and thermosets", "Polymerisation and structure", "Additives and composites", "Plastics processing (injection, blow, extrusion, vacuum)", "Common polymers and uses", "Disposal and recycling of plastics"]], ["Machining and manufacturing (Q7)", ["Centre lathe: turning, tapers, threads", "Milling", "Drilling, grinding and cutting tools", "Precision measuring (micrometer, vernier)", "Tolerances and fits", "CNC machining and CAD/CAM (Q7 option)", "3D printing and additive manufacturing", "Casting and forging", "Sheet metal and forming"]], ["Mechanisms and control (Q8)", ["Gears and gear ratios", "Levers, linkages and cams", "Belts, chains, clutches and universal joints", "Bearings and lubrication", "Pneumatics and hydraulics", "The design process", "Electronic circuits (Q8 option)", "Sensors, motors and control"]], ["Engineering and society", ["Energy and renewable technology", "Sustainability and environmental impact", "Engineers and inventions", "Modern technology (drones, robotics, AI)"]]]]]], ["geography", "Geography", "#46DD83", [["Physical", 16, [["Tectonic cycle", ["Earth's internal structure", "Plate tectonics and boundaries", "Continental drift and sea-floor spreading", "Volcanoes: types, distribution, effects", "Predicting volcanic eruptions", "Earthquakes: causes, measurement, effects", "Predicting and managing earthquakes", "Hot spots"]], ["Rock cycle", ["Igneous rocks", "Sedimentary rocks", "Metamorphic rocks", "Human interaction with rocks (mining, quarrying, oil and gas, geothermal)"]], ["Landform development", ["Folding: fold mountains, anticlines, synclines", "Faulting: rift valleys and block mountains", "Volcanic and plutonic landforms", "Weathering: mechanical and chemical", "Karst landscapes (the Burren)", "Mass movement", "Rivers: processes and landforms", "Coasts: processes and landforms", "Glaciation: processes and landforms", "Isostasy and base level (rejuvenation)", "Cycle of erosion and peneplains"]], ["Human interaction", ["Human impact on rivers", "Human impact on coasts", "Human impact on mass movement"]]]], ["Regional", 16, [["Concept of a region", ["Climatic regions", "Geomorphological regions", "Administrative regions", "Cultural regions: language and religion", "Socio-economic regions: core, peripheral, industrial decline", "City and urban regions"]], ["Irish core region: Greater Dublin Area", ["Dublin: physical (relief, climate, soils, drainage)", "Dublin: primary activities", "Dublin: secondary activities (industry)", "Dublin: tertiary activities (services, tourism, transport)", "Dublin: human processes (population, towns, culture)"]], ["Irish peripheral region: West of Ireland", ["West of Ireland: physical (relief, climate, soils, drainage)", "West of Ireland: primary activities", "West of Ireland: secondary activities (industry)", "West of Ireland: tertiary activities (services, tourism, transport)", "West of Ireland: human processes (population, towns, culture)"]], ["European core region: Paris Basin", ["Paris Basin: physical (relief, climate, soils, drainage)", "Paris Basin: primary activities", "Paris Basin: secondary activities (industry)", "Paris Basin: tertiary activities (services, tourism, transport)", "Paris Basin: human processes (population, towns, culture)"]], ["European peripheral region: Mezzogiorno", ["Mezzogiorno: physical (relief, climate, soils, drainage)", "Mezzogiorno: primary activities", "Mezzogiorno: secondary activities (industry)", "Mezzogiorno: tertiary activities (services, tourism, transport)", "Mezzogiorno: human processes (population, towns, culture)"]], ["Continental region: India", ["India: physical (relief, climate, soils, drainage)", "India: primary activities", "India: secondary activities (industry)", "India: tertiary activities (services, tourism, transport)", "India: human processes (population, towns, culture)"]], ["Complexity of regions", ["Economic, political and cultural interaction", "Cultural groups and political regions", "The future of the EU", "Changing language regions (Gaeltacht)", "Urban growth and city regions", "Changing political boundaries"]]]], ["Human", 16, [["Population", ["Distribution and density", "Population growth and the demographic transition model", "Population pyramids and structure", "Fertility and mortality", "Overpopulation: causes and effects", "Migration: patterns, causes and effects", "Migration policy (Ireland and the EU)", "Ethnic and racial issues from migration"]], ["Settlement", ["Site, situation and function", "Rural settlement patterns and ribbon development", "Rural planning", "Urban hierarchy and Central Place Theory", "Changing urban functions", "Urban land use zones and models", "Land values in cities", "Urban problems: traffic and congestion", "Urban problems: decay and renewal", "Urban sprawl and green belts", "Urban heritage", "Urban planning and new towns", "Cities in the developing world"]]]], ["Geoecology", 16, [["Soils", ["Soil composition", "Soil characteristics: texture, structure, pH, colour", "Factors in soil formation", "Soil processes: leaching, podzolisation, laterisation, salinisation, calcification, humification", "Irish soils: brown earths, podzols, gleys", "Global soil types", "Overcropping, overgrazing and desertification", "Soil conservation"]], ["Biomes", ["Biome: climate", "Biome: soils", "Biome: plants and adaptations", "Biome: animals and adaptations", "Human alteration: deforestation", "Human alteration: intensive agriculture", "Human alteration: industrial development", "Early clearing of Irish forests"]]]], ["Skills", 16, [["Maps and photos", ["OS map: grid references, scale, direction, slope", "OS map sketches", "Aerial photo interpretation", "Aerial photo sketches", "Satellite imagery"]], ["Data", ["Weather maps and data", "Drawing and reading graphs and charts", "Census data", "GIS"]]]]]]];
     const { progress, sub, part, ticks } = this.state;
-    const rankOf = pct => pct >= 75 ? ['Gold', gold] : pct >= 50 ? ['Silver', silver] : ['Bronze', bronze];
+    const rankCol = pct => [bronze, silver, gold][this.rankNo(pct)];
     const data = course.map(([key, name, colour, parts], k) => {
       const list = parts.map(([pname, weight, groups], n) => {
         const items = [].concat(...groups.map(g => g[1]));
@@ -4706,11 +4785,12 @@ class Component extends DCLogic {
     Object.keys(this.bank()).forEach(id => { quizIds[id] = 1; });
     const bankAll = this.bank(), srsAll = this.state.srs, todayN = this.dayNum();
     const dueBy = {};
-    doneT.forEach(id => bankAll[id].forEach(q => { const s = srsAll[this.qid(id, q)]; if (s && s.d <= todayN) { const k = id.split('|')[0]; dueBy[k] = (dueBy[k] || 0) + 1; } }));
+    doneT.forEach(id => this.qids(id).forEach(qk => { const s = srsAll[qk]; if (s && s.d <= todayN) { const k = id.split('|')[0]; dueBy[k] = (dueBy[k] || 0) + 1; } }));
+    const ranks = this.rankAll();
     const icons = { english: 'En', maths: 'f(x)', spanish: 'Es', construction: 'Con', engineering: 'Eng', geography: 'Geo' };
     const subjects = ranked.map(s => ({
-      name: s.name, colour: s.colour, icon: icons[s.key], color: rankOf(s.pct)[1],
-      sub: rankOf(s.pct)[0] + ' · ' + s.pct + '% covered' + (dueBy[s.key] ? ' · ' + dueBy[s.key] + ' due' : ''),
+      name: s.name, colour: s.colour, icon: icons[s.key], color: rankCol(ranks[s.key]),
+      sub: this.rankInfo(ranks[s.key])[0] + ' · ' + (dueBy[s.key] ? Math.min(12, dueBy[s.key]) + (dueBy[s.key] === 1 ? ' review due' : ' reviews due') : s.pct + '% covered'),
       open: () => this.setState({ pick: s.k })
     }));
     const picked0 = pick >= 0 ? data[pick] : null;
@@ -4718,7 +4798,7 @@ class Component extends DCLogic {
     if (picked0) {
       const mineT = doneT.filter(id => id.indexOf(picked0.key + '|') === 0);
       const live = (mode) => { const r = (this.slots || {})[mode + '|' + picked0.key]; return !!r && r.n > 0 && r.n < r.items.length; };
-      pickNote = mineT.length ? 'Revising: ' + mineT.map(id => id.split('|')[2]).join(', ') + (dueBy[picked0.key] ? '. ' + dueBy[picked0.key] + ' due for review.' : '.') : 'No QUIZ topics ticked for ' + picked0.name + ' yet.';
+      pickNote = mineT.length ? 'Right answers raise your rank, and count double when you get them right again on another day. Wrong ones pull it down until you fix them.' + (dueBy[picked0.key] ? ' ' + Math.min(12, dueBy[picked0.key]) + (dueBy[picked0.key] === 1 ? ' review is due.' : ' reviews are due.') : '') : 'No QUIZ topics ticked for ' + picked0.name + ' yet.';
       pickActions = mineT.length ? [
         { icon: '10', label: live('practice') ? 'Resume practice' : 'Quick practice', sub: '10 questions · about 4 min', go: () => this.startPractice(picked0.key, false) },
         { icon: 'Aa', label: live('cards') ? 'Resume flashcards' : 'Flashcards', sub: (n => n + (n === 1 ? ' card' : ' cards'))(Math.min(this.pool(id => id.indexOf(picked0.key + '|') === 0, picked0.key).filter(x => x.q[0] === 'f').length, 20)) + ' · flip, then say if you knew it', go: () => this.startPractice(picked0.key, true) }
@@ -4735,7 +4815,7 @@ class Component extends DCLogic {
     const daily = plan.run && plan.run.v === 'b2' ? plan.run : null;
     const run = quiz === 'practice' ? prun : daily;
     const saved = !!daily && daily.date === plan.date && daily.n > 0 && daily.n < daily.items.length;
-    const dayPct = day.pct;
+    const dayPct = ranks[day.key], dayRk = this.rankInfo(dayPct);
     const due = this.dueCount();
     const finished = !!quiz && !!run && run.n >= run.items.length;
     const look = x => this.bank()[x[0]][x[1]];
@@ -4843,7 +4923,7 @@ class Component extends DCLogic {
       win = {
         xp: '+' + (xp1 - (run.xp0 || 0)) + ' XP', up: l1.n > l0.n, level: 'Level ' + l1.n + ' · ' + l1.title,
         bar: Math.round(l1.into / l1.need * 100) + '%', next: (l1.need - l1.into) + ' XP to level ' + (l1.n + 1),
-        badges: (run.newBadges || []).map(id => { const b = this.badges().find(x => x[0] === id); return { name: b[1], glyph: b[2], how: b[3] }; })
+        badges: (run.newRanks || []).map(([k, n]) => ({ name: this.subName(k) + ' is now ' + (n === 2 ? 'Gold' : 'Silver'), glyph: '★', bg: n === 2 ? 'linear-gradient(180deg, #FFF2B0, #FFAE1F)' : 'linear-gradient(180deg, #FFFFFF, #A9B7C9)', how: n === 2 ? 'The top rank, earned by your answers' : 'Earned by your answers. Next: Gold' })).concat((run.newBadges || []).map(id => { const b = this.badges().find(x => x[0] === id); return { name: 'New badge: ' + b[1], glyph: b[2], how: b[3], bg: 'linear-gradient(180deg, #FFF2B0, #FFAE1F)' }; }))
       };
       qKind = (run.mode === 'cards' || run.mode === 'vocab') ? 'Flashcards done' : 'Session complete';
       question = run.right + ' of ' + quickN + ((run.mode === 'cards' || run.mode === 'vocab') ? ' cards known' : ' quick questions') + (run.max ? '\n' + run.marks + ' of ' + run.max + ' exam marks' : '');
@@ -4882,8 +4962,8 @@ class Component extends DCLogic {
       pickBack: () => this.setState({ pick: -1 }),
       pickName: picked0 ? picked0.name : '',
       pickColour: picked0 ? picked0.colour : '#BDE3FF',
-      pickRank: picked0 ? rankOf(picked0.pct)[0] + ' rank · ' + picked0.pct + '% covered' : '',
-      pickPct: picked0 ? picked0.pct + '%' : '0%',
+      pickRank: picked0 ? this.rankInfo(ranks[picked0.key]).slice(0, 2).join(' rank · ') : '',
+      pickPct: picked0 ? this.rankInfo(ranks[picked0.key])[2] + '%' : '0%',
       pickNote,
       pickActions,
       openMenu: () => this.setState({ menu: true, pick: -1, pickBack: null }),
@@ -4896,10 +4976,10 @@ class Component extends DCLogic {
       rankName: day.name,
       dayIcon: { english: 'En', maths: 'f(x)', spanish: 'Es', construction: 'Con', engineering: 'Eng', geography: 'Geo' }[day.key],
       dayColor: day.colour,
-      dayRank: rankOf(dayPct)[0],
-      dayNext: dayPct >= 75 ? 'Top rank' : dayPct >= 50 ? (75 - dayPct) + '% to Gold' : (50 - dayPct) + '% to Silver',
-      dayBar: (dayPct >= 75 ? 100 : dayPct >= 50 ? (dayPct - 50) * 4 : dayPct * 2) + '%',
-      dayBarColor: rankOf(dayPct)[1],
+      dayRank: dayRk[0],
+      dayNext: dayRk[1],
+      dayBar: dayRk[2] + '%',
+      dayBarColor: rankCol(dayPct),
       progressOpen: progress && (!quiz || fromQuiz),
       listOpen: !chosen,
       detailOpen: !!chosen,
@@ -5070,13 +5150,13 @@ class Component extends DCLogic {
         };
       })(),
       xpTitle: lv.title,
-      xpText: lv.into + ' / ' + lv.need + ' XP',
+      xpText: lv.into + ' / ' + lv.need + ' XP', xpPill: lv.title.length > 12 ? lv.into + '/' + lv.need : lv.into + ' / ' + lv.need + ' XP',
       xpWidth: Math.max(2, Math.round(lv.into / lv.need * 100)) + '%',
       level: lv.n,
       levelSize: lv.n >= 10 ? '16' : '19',
       levelLabel: 'Profile: level ' + lv.n + ', ' + lv.title,
       weeksText,
-      hmChipShown: xv.hmChip || weeksText,
+      hmChipShown: xv.hmChip || weeksText, hmChipSize: xv.hmChip && xv.hmChip.length > 26 ? '12px' : '12.5px',
       hmSaving: !this.state.noSave,
       hmNoSave: !!this.state.noSave,
       heroAnim: me.anim ? 'hero' : 'none',
@@ -5161,7 +5241,7 @@ class Component extends DCLogic {
       resetTap: () => { if (confirm) this.resetAll(); else this.setState({ confirm: true }); },
       taskNote: saved ? 'Saved at question ' + (daily.n + 1) + ' of ' + daily.items.length : done ? 'Done for today · +50 XP earned' : 'Warm-up · ' + this.warmCount(me) + ' quick questions · about ' + this.lenOf(me)[2] + ' min',
       taskButton: saved ? 'Resume' : done ? 'Practise again' : 'Start',
-      streakText: streak ? streak + ' day streak' : 'Start a streak',
+      streakText: xv.hmChip ? streak + (streak === 1 ? ' day' : ' days') : streak ? streak + ' day streak' : 'Start a streak', streakAria: streak ? streak + ' day streak' : 'No streak yet',
       tagText: done ? 'Done' : due ? due + ' to review' : 'New today',
       tagBg: done ? '#15803D' : '#C2410C',
       quizOpen: !!quiz,
